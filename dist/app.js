@@ -220,21 +220,15 @@ function animate(ms){
  const w=innerWidth,h=innerHeight,t=ms/1000
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  p.clearRect(0,0,w,h)
- if(pixelMode())paintRio(motion.checked?t:0,w,h)
+ paintRio(motion.checked?t:0,w,h)
  followCat(w,h)
  decorate(motion.checked?t:0,w,h)
  paintFriends(motion.checked?t:0,w,h)
  if(!motion.checked)return
- const rain=false;atmosphere(t,w,h)
- if(!fire&&!pixelMode())cityLights(t,w,h)
+ atmosphere(t,w,h)
  for(const [x,y,z] of dust){
- const depth=1+z*4
- if(rain){
- p.strokeStyle='rgba(205,211,255,'+(.05+.16*z)+')'
- let Y=(y*h+t*depth*100)%h
- p.beginPath();p.moveTo(x*w,Y);p.lineTo(x*w-3,Y+depth*5);p.stroke()
- }
  if(z<.68)continue
+ const depth=1+z*4
  p.globalAlpha=.4+.36*Math.sin(t*1.6+x*120)
  p.fillStyle='#ffe6bf';p.shadowColor='#ffc87a';p.shadowBlur=8
  p.beginPath();p.arc(x*w+12*Math.sin(t*.45+y*30),(y*h+h-t*depth%h)%h,z*1.65,0,Math.PI*2);p.fill()
@@ -250,25 +244,3 @@ $('#compact').onclick=()=>{
  $('#compact').innerHTML=icon(mini?'expand':'minus');draw()
 }
 $('#bars').innerHTML=Array.from({length:9},(_,i)=>'<i style="animation-delay:-'+(i*1.31%2)+'s;animation-duration:'+(.32+i*.043)+'s"></i>').join('')
-function cityLights(t,w,h){
- if(w<=550)return
- const scale=Math.max(w/1672,h/941)
- p.save()
- p.translate((w-1672*scale)/2,(h-941*scale)/2)
- p.scale(scale,scale)
- for(const [x,y,r,color] of [[826,278,12,'255,45,90'],[1430,400,135,'255,151,52'],[938,79,82,'255,220,162'],[1270,339,8,'255,30,70']]){
- let g=p.createRadialGradient(x,y,0,x,y,r)
- g.addColorStop(0,'rgba('+color+','+(.32+.21*Math.sin(t*(r<20?3:1.2)))+')')
- g.addColorStop(1,'rgba('+color+',0)')
- p.fillStyle=g;p.fillRect(x-r,y-r,r*2,r*2)
- }
- for(let j=0;j<3;j++){
- p.beginPath()
- for(let i=0;i<110;i++){
- const a=i/110
- p.lineTo(706+(6+a*13)*Math.sin(t*1.8-a*7+j*.65)-18*a,665-i)
- }
- p.strokeStyle='rgba(255,215,230,'+(.075+.045*Math.sin(t+j))+')';p.lineWidth=5;p.stroke()
- }
- p.restore()
-}

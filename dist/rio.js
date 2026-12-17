@@ -1,4 +1,3 @@
-const pixelMode=()=>$('#pixels').checked
 const rio=$('#rio'),g=rio.getContext('2d')
 let lastPaint=-10
 const rioRoutine={prev:0,time:0}

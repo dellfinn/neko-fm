@@ -191,7 +191,7 @@ petButton.title='Fazer carinho'
 petButton.setAttribute('aria-label','Fazer carinho no gato')
 document.body.append(petButton)
 function followCat(w,h){
- petButton.hidden=!pixelMode()||!catSpot
+ petButton.hidden=!catSpot
  if(petButton.hidden)return
  petButton.style.left=catSpot.x*w/rio.width+'px'
  petButton.style.top=catSpot.y*h/270+'px'

@@ -1,6 +1,7 @@
 let nighttime=false,cloudy=false
 let city=JSON.parse(store.city||'null'),weather=null,fire=false,wet=false,bright=false,theme='',serial=0,br,scene=store.scene||'Automático'
-const data=fetch('br.json').then(r=>r.json()).then(d=>{br=d;syncScene();return d})
+const data=fetch('br.json').then(r=>r.json()).then(d=>{br=d;syncScene();return d}).catch(()=>null)
+let fetching=false
 const msg=s=>$('#status').textContent=s
 const sliders=()=>[...all('#sounds input[data-name]')]
 let mixing=false, mixReady=false
@@ -92,7 +93,7 @@ $('#smart').onchange=e=>{store.smart=+e.target.checked;delete store.slot;syncSce
 for(const b of all('#next,#prev,#radios button'))b.addEventListener('click',()=>{store.smart='0';$('#smart').checked=false})
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 $('#search').oninput=async e=>{
- await data
+ if(!await data){msg('Lista de cidades indisponível. Reconecte e recarregue a página.');return}
  const q=norm(e.target.value.trim()),out=$('#results')
  out.replaceChildren()
  if(!q)return
@@ -108,39 +109,43 @@ function choose(c){
 }
 $('#gps').onclick=()=>{
  const request=++serial
- const fail=()=>msg('Localização indisponível. Digite sua cidade acima.')
+ const fail=()=>{msg('Não foi possível acessar a localização. Digite o nome da sua cidade.');$('#search').focus()}
  if(!navigator.geolocation)return fail()
  msg('Localizando…')
  navigator.geolocation.getCurrentPosition(async pos=>{
  await data;if(request!==serial)return
  const {latitude:a,longitude:b}=pos.coords
  const dist=c=>(c[2]-a)**2+((c[3]-b)*Math.cos(a*Math.PI/180))**2
+ if(!br){choose(['Local atual','',+a.toFixed(2),+b.toFixed(2),Intl.DateTimeFormat().resolvedOptions().timeZone]);return}
  const near=br.cities.reduce((c,d)=>dist(c)<dist(d)?c:d)
  choose(dist(near)<.6?near:['Local atual','',+a.toFixed(2),+b.toFixed(2),Intl.DateTimeFormat().resolvedOptions().timeZone])
  },()=>{if(request===serial)fail()},{timeout:10000,maximumAge:300000})
 }
-$('#forget').onclick=()=>{serial++;delete store.city;city=weather=null;msg('');syncScene()}
+$('#forget').onclick=()=>{serial++;delete store.city;city=weather=null;fetching=false;msg('');syncScene()}
+$('#refreshWeather').onclick=()=>forecast()
 async function forecast(){
  if(!city)return
  const id=++serial
+ fetching=true;syncScene()
  msg('Consultando o clima…')
  try{
  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+city[2].toFixed(2)+'&longitude='+city[3].toFixed(2)+'&current=temperature_2m,weather_code,is_day&timezone=auto&daily=sunrise,sunset&forecast_days=1',{signal:AbortSignal.timeout(10000)})
  const v=await r.json()
- if(!v.current||!v.daily)throw Error()
+ if(!r.ok||!Number.isFinite(v.current?.temperature_2m)||!v.daily)throw Error()
  if(id!==serial)return
- weather=v;syncScene()
+ fetching=false;weather=v;syncScene()
  msg(city[0]+' · '+condition()+' · '+v.current.time.slice(11))
- }catch{if(id===serial){weather=null;syncScene();msg('Clima indisponível. Usando o horário local.')}} 
+ }catch{if(id===serial){fetching=false;weather=null;syncScene();msg('Sem previsão para '+city[0]+'. Usando o horário local. Tente atualizar o clima.')}}
 }
 function condition(){
  const code=weather.current.weather_code
  return Math.round(weather.current.temperature_2m)+' °C · '+(code>=95?'Trovoadas':code>=71&&code<=77||code===85||code===86?'Neve':code>=51?'Chuva':code>=45?'Neblina':code>=3?'Nublado':code?'Poucas nuvens':'Céu limpo')
 }
 function syncScene(now=new Date()){
- document.body.classList.toggle("pixel",pixelMode());
+
  const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:city?.[4],dateStyle:'short',timeStyle:'short'})
- const [date,time]=fmt.format(now).split(' '),md=date.slice(5),cal=br?.events||{}
+ const parts=Object.fromEntries(fmt.formatToParts(now).map(v=>[v.type,v.value]))
+ const date=[parts.year,parts.month,parts.day].join('-'),time=parts.hour+':'+parts.minute,md=date.slice(5),cal=br?.events||{}
  const season=md<'03-20'||md>='12-21'?'Verão':md<'06-21'?'Outono':md<'09-22'?'Inverno':'Primavera'
  const suggestion=calendarTheme(date,cal,city,season)
  const event=yearPlan.rows.filter(r=>r.date===date&&r.title!==(store.party||suggestion)).map(r=>r.title).join(" · ")
@@ -158,13 +163,14 @@ function syncScene(now=new Date()){
  bright=scene==='Sol'||(auto||wet)&&!dusk&&time>=rise&&time<set
  const night=scene==='Noite'||(auto||wet)&&!bright&&!dusk
  nighttime=night;cloudy=auto&&code>=3&&code<51
- const image=fire?'fire':bright?'day':'room'
- $('#scene').style.backgroundImage='url('+image+'.png)'
- $('#scene').style.filter=fire?'none':wet?'saturate(.62) brightness(.69) hue-rotate(12deg)':auto&&code>=3?'saturate(.62) brightness(.83)':night?'brightness(.71) hue-rotate(-15deg)':bright&&auto&&(dawn||time<'09:00')?'sepia(.29) brightness(1.04)':'none'
- document.body.classList.toggle('stars',!bright&&!wet&&!fire)
  $('#hour').textContent=time
  $('#sky').innerHTML=icon(wet?'cloud-rain':fire?'flame':auto&&code>=3?'cloud':bright?'sun':night?'moon':'sunset')
- $('#place').textContent=city?city[0]+(weather?' · '+Math.round(weather.current.temperature_2m)+'°':''):'Ativar clima'
+ $('#place').textContent=city?city[0]:'Escolher cidade'
+ $('#degrees').textContent=weather?Math.round(weather.current.temperature_2m)+' °C':fetching?'…':city?'Sem dados':''
+ $('#local').title=city?city[0]+' · '+(weather?condition():'Atualizar clima'):'Escolher cidade para ativar o clima'
+ $('#refreshWeather').hidden=!city
+ $('#refreshWeather').disabled=fetching
+ $('#climateHint').hidden=!!city
  $('#today').textContent=md.split('-').reverse().join('/')+' · '+time+' · '+season+(theme!==season&&theme!=='Sem eventos'?' · '+theme:'')+(city?' · '+city[0]:'')+(event&&event!==theme?' · Hoje: '+event:'')
  $('#forget').hidden=!city
  all('#scenes button').forEach(b=>b.classList.toggle('chosen',b.textContent===scene))
@@ -173,7 +179,6 @@ function syncScene(now=new Date()){
  draw()
  if(!motion.checked)requestAnimationFrame(animate)
 }
-$("#pixels").checked=store.pixel!=="0";$("#pixels").onchange=e=>{store.pixel=+e.target.checked;syncScene()}
 syncScene();forecast()
 setInterval(()=>syncScene(),15000)
 setInterval(forecast,1800000)
@@ -184,29 +189,10 @@ function atmosphere(t,w,h){
  p.translate((w-1672*k)*(w<=550?.64:w<=850?.6:.5),(h-941*k)*(w<=550?0:.5))
  p.scale(k,k)
  const sin=Math.sin
+ if(fire){p.restore();return}
  function glow(x,y,r,c){
- const g=p.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');p.fillStyle=g;p.fillRect(x-r,y-r,r*2,r*2)
+  const g=p.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');p.fillStyle=g;p.fillRect(x-r,y-r,r*2,r*2)
  }
- if(fire){
- if(pixelMode()){p.restore();return}
- p.globalCompositeOperation='lighter'
- p.globalAlpha=.34+.07*sin(t*6)+.04*sin(t*11)
- glow(800,542,340,'#ff702a')
- for(let i=0;i<9;i++){
- const x=704+i*24,y=563,dy=96+32*sin(t*4+i)+41*sin(i*.5)
- p.beginPath();p.moveTo(x-18,y);p.quadraticCurveTo(x-20,y-60,x+16*sin(i+t*4),y-dy);p.quadraticCurveTo(x+3,y-62,x+18,y);p.fillStyle='#ff931eb0';p.fill()
- }
- for(const [x,y,z] of dust.slice(0,52)){
- const a=(t*.35*z+y)%1;p.globalAlpha=1-a;p.fillStyle='#ff9d35';p.fillRect(705+x*192+sin(a*12+x*9)*8,560-a*208,2,4)
- }
- p.restore();return
- }
- p.beginPath()
- for(const [a,b] of [[470,581],[598,748],[760,1200],[1217,1325],[1340,1430]]){
- p.rect(a,0,b-a,241);p.rect(a,256,b-a,366)
- }
- if(!pixelMode())p.clip()
- p.beginPath();p.rect(0,0,1672,941);p.moveTo(958,640);p.lineTo(973,471);p.lineTo(1004,400);p.lineTo(1043,435);p.lineTo(1083,405);p.lineTo(1115,512);p.lineTo(1162,640);p.closePath();if(!pixelMode())p.clip("evenodd")
  if(wet){
  p.strokeStyle='#d8eaff70'
  for(const [x,y,z] of dust){

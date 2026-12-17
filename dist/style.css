@@ -1,8 +1,7 @@
 @font-face{font-family:Outfit;src:url(font.woff2)}
 *{box-sizing:border-box}
 body{margin:0;background:#191432;color:white;font:16px Outfit,sans-serif;min-height:100svh;display:flex;flex-direction:column;padding:3.8vh 4vw;gap:22px}
-#scene,canvas,body:before{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
-#scene{background:url(room.png) center/cover;transition:filter 1s}
+canvas,body:before{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
 body:before{content:"";background:linear-gradient(90deg,#10092366,transparent 58%),linear-gradient(#0f082752,transparent 24%,transparent 70%,#0d082a70);z-index:-1}
 header,nav,strong,button,.row,footer,.right,label,#add,#tabs,#cycle{display:flex;align-items:center}
 header,label{justify-content:space-between}
@@ -71,7 +70,6 @@ nav{gap:0;padding:3px}
 nav button{padding:8px}
 strong{font-size:23px}
 strong svg{width:32px;margin-right:5px}
-#scene{background-position:60% center}
 }
 @media(max-width:550px){
 main{align-self:center;}
@@ -83,17 +81,13 @@ section{padding:16px;background:#17122ba8!important}
 #station{gap:7px}
 b{font-size:16px}
 #full{display:none}
-#scene{background-size:auto 125%;background-position:60% 100%}
 }
 @media(max-width:550px){
  main{margin:1vh auto auto}
- #scene{background-size:auto 105%;background-position:64% top}
 }
 @media(prefers-reduced-motion:reduce){.disc div{animation:none}}
 body:has(#move:not(:checked)) .disc div{animation:none}
-#scene:after{content:"";position:absolute;top:9%;left:68%;width:110px;height:2px;background:linear-gradient(90deg,#fff,transparent);box-shadow:0 0 8px #d4baff;animation:meteor 16s linear infinite;opacity:0}
 @keyframes meteor{0%,82%{opacity:0;transform:rotate(-24deg)}83%{opacity:1}89%,100%{opacity:0;transform:rotate(-24deg) translateX(-30vw)}}
-body:has(#move:not(:checked)) #scene:after{animation:none}
 .disc div{box-shadow:0 1px #322742,0 2px #21162d,0 3px #140c20,0 5px 10px #100820}
 @media(min-width:851px){
 body{padding:32px 3.5vw}
@@ -138,8 +132,6 @@ section.glass{position:relative}
 @media(max-width:550px){#heading{margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){#bars i{animation:none!important}}
 [hidden]{display:none!important}
-#scene{transition:filter 1.8s,background-image 1.8s}
-body:not(.stars) #scene:after{display:none}
 #local{padding:11px 17px;font-size:15px;margin-left:20px;margin-right:auto;line-height:21px}
 #sky{display:flex;color:#ffe1a9}
 #place{border-left:1px solid #ffffff38;padding-left:10px;font-size:14px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -160,11 +152,9 @@ body:not(.stars) #scene:after{display:none}
  #sky svg{width:16px}
 }
 @media(max-width:420px){nav button{padding:6px}strong{font-size:19px}strong svg{width:26px}}
-@media(max-width:550px){#scene{background-size:cover}}
 body:has(#move:not(:checked)) #bars i{animation:none}
 #rio{display:none;image-rendering:pixelated;z-index:-3}
 .pixel #rio{display:block}
-.pixel #scene{display:none}
 .pixel body:before{z-index:-2}
 .pixel .glass{border-radius:16px;border-color:#eed7ff45;box-shadow:0 4px 0 #120c2999,inset 0 1px #fff1}
 .pixel #clock{font-weight:550}
@@ -249,7 +239,7 @@ body:has(#move:not(:checked)) *{animation:none!important}
 @media(max-width:960px){#place{max-width:106px}strong{font-size:25px}strong svg{width:36px}}
 @media(max-width:720px){strong{font-size:20px}strong svg{width:30px;margin-right:5px}#local{margin:0;padding:8px 10px}body{padding:14px 3vw;gap:12px}nav button{padding:7px}nav button:first-child{display:flex}nav #full{display:none}nav .lucide{width:18px;height:18px}#station em{font-size:9px}#song{font-size:15px}#source{font-size:13px}#volume{display:none}}
 @media(max-width:600px){main:not(.mini) #clock,.pixel main:not(.mini) #clock{font-size:56px;margin:6px 0}#cycle{margin-bottom:10px}#start{height:42px}#tabs button{font-size:13px;padding:8px 3px}footer.glass{padding:10px 12px}#play{width:42px;height:42px}.ambience button{font-size:14px}main{width:min(340px,100%)}#station{gap:7px}#heading{font-size:11px}}
-@media(max-width:390px){strong svg{width:26px}strong{font-size:18px}nav button{padding:6px}#local{padding:8px}#station em{font-size:8px}footer.glass .right button:last-child{padding:8px}#song{font-size:14px}}
+@media(max-width:360px){strong svg{width:26px}strong{font-size:18px}nav button{padding:6px}#local{padding:8px}#station em{font-size:8px}footer.glass .right button:last-child{padding:8px}#song{font-size:14px}}
 @media(max-width:350px){#sky{display:none}#station em{display:none}nav button{padding:5px}}
 #clock span{display:inline-block;text-align:center;width:.61em}
 #radioLabel{background:#e4bbff1a;color:#f5d6ff}
@@ -290,3 +280,11 @@ header,main,footer{position:relative;z-index:1}
 #roomControls #exitRoom{background:#45305d;color:#ffe9dd}
 #together button:disabled{opacity:.55}
 #sync[data-linked=true]{font-size:13px!important}
+#degrees:empty{display:none}
+#degrees{color:#ffda97;white-space:nowrap}
+.climateActions{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#refreshWeather{font-size:14px;background:#49375d}
+#refreshWeather:disabled{opacity:.6}
+#weather #status{margin:8px 0}
+@media(max-width:720px){#local{gap:5px;font-size:12px}#degrees{font-size:12px}#local:has(#degrees:not(:empty)) #sky{display:none}}
+@media(max-width:360px){#local:has(#degrees:not(:empty)) #hour{display:none}}

@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atualizar Neko FM</title>
+<style>body{background:#171432;color:#ffdcdf;display:grid;place-content:center;min-height:90vh;font:18px monospace}a{color:inherit}</style>
+<p>Atualizando a Neko FM…</p><a href="/">Abrir a rádio</a>
+<script>
+(async()=>{
+ const abrir=()=>location.replace('/'+location.hash)
+ setTimeout(abrir,12000)
+ try{
+  const reg=await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'})
+  await reg.update()
+  const worker=reg.installing||reg.waiting
+  if(worker&&worker.state!=='activated')await new Promise(resolve=>worker.onstatechange=()=>{if(['activated','redundant'].includes(worker.state))resolve()})
+ }catch{}
+ abrir()
+})()
+</script></html>
