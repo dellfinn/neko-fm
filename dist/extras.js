@@ -25,6 +25,7 @@ const together=document.createElement('article')
 together.id='together';together.hidden=true
 together.innerHTML='<h2>Estudar junto</h2><p id="syncText"></p><button id="shareTime"></button><input readonly aria-label="Link do ciclo" id="joinLink" hidden><p id="syncResult" role="status"></p><small>O link sincroniza o fim deste ciclo pelo relógio dos aparelhos. Pausas e mudanças posteriores são individuais. Nenhuma tarefa ou localização é compartilhada.</small>'
 box.append(together)
+setupRoomUI()
 const agendaBtn=$('nav [data-panel="weather"]')
 if(agendaBtn){
  agendaBtn.title='Agenda brasileira'
@@ -36,12 +37,13 @@ if(agendaBtn){
 }
 draw()
 const timeLabel=ms=>new Date(ms).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})
-function openSync(invite=0){
+function openSync(invite=0,id=null){
  all('article').forEach(a=>a.hidden=a!==together)
  if(!box.open)box.showModal()
  const action=$('#shareTime'),status=$('#syncResult'),url=$('#joinLink')
  status.textContent='';url.hidden=true;action.hidden=false
  const text=$('#syncText')
+ if(roomPanel(invite,id))return
  if(invite){
   if(!Number.isSafeInteger(invite)||invite<=Date.now()||invite>Date.now()+10800000){
    text.textContent='Este convite expirou ou é inválido. Peça um novo link.'
@@ -51,30 +53,22 @@ function openSync(invite=0){
   action.textContent='Entrar no ciclo'
   action.onclick=()=>{
    if(invite<=Date.now())return openSync(invite)
+   if(id){sound();return enterRoom(id,invite,false)}
    sound();mode=0;end=invite;left=Math.ceil((end-Date.now())/1000)
    store.sharedEnd=end;store.sharedMinutes=left/60
    render();box.close()
   }
   return
  }
- const running=end&&mode===0
- text.textContent=running?'Seu ciclo termina às '+timeLabel(end)+'. Envie o link para alguém estudar junto.':'Inicie um foco de '+times[0]+' minutos e envie o link. '+(mode||left!==times[0]*60?'O timer atual será reiniciado.':'')
- action.textContent=running?'Copiar link do ciclo':'Iniciar e copiar link'
- action.onclick=async()=>{
-  if(!end||mode!==0||end<=Date.now()){
-   sound();select(0);$('#start').click()
-  }
-  const link=new URL(location.href)
-  link.search='';link.hash='foco='+end
-  url.value=link.href;url.hidden=false
-  action.textContent='Copiar novamente'
-  text.textContent='Foco até '+timeLabel(end)+'. Compartilhe o link antes do fim do ciclo.'
-  try{await navigator.clipboard.writeText(link.href);status.textContent='Link copiado!'}
-  catch{url.select();status.textContent='Copie o link acima para convidar alguém.'}
- }
+
 }
 syncBtn.onclick=()=>openSync()
 function acceptLink(){
+ if(location.hash.startsWith('#sala=')){
+  const match=location.hash.match(/^#sala=([0-9a-f]{32})\.(\d{13})$/)
+  openSync(match?Number(match[2]):-1,match?.[1])
+  return
+ }
  if(!location.hash.startsWith('#foco='))return
  const target=Number(location.hash.slice(6))
  history.replaceState(null,'',location.pathname+location.search)

@@ -223,6 +223,7 @@ function animate(ms){
  if(pixelMode())paintRio(motion.checked?t:0,w,h)
  followCat(w,h)
  decorate(motion.checked?t:0,w,h)
+ paintFriends(motion.checked?t:0,w,h)
  if(!motion.checked)return
  const rain=false;atmosphere(t,w,h)
  if(!fire&&!pixelMode())cityLights(t,w,h)

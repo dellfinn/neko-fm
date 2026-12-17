@@ -284,3 +284,9 @@ body[data-fest="Natal"] #sky svg{color:#ffcf99}
 header,main,footer{position:relative;z-index:1}
 .heart{position:fixed;pointer-events:none;z-index:1;background:#ff95aa;width:28px;height:24px;clip-path:polygon(0 16%,15% 16%,15% 0,40% 0,40% 16%,60% 16%,60% 0,85% 0,85% 16%,100% 16%,100% 55%,85% 55%,85% 70%,70% 70%,70% 85%,60% 85%,60% 100%,40% 100%,40% 85%,30% 85%,30% 70%,15% 70%,15% 55%,0 55%);animation:love 1.45s steps(16) forwards}
 @keyframes love{0%{transform:translate(-50%,-8vh)}100%{transform:translate(-50%,-17vh);opacity:0}}
+#roomControls{display:flex;gap:6px;align-items:center;margin:14px 0;flex-wrap:wrap}
+#roomControls strong{font-size:15px;letter-spacing:0;margin-right:auto}
+#roomControls button{font-size:14px;padding:9px}
+#roomControls #exitRoom{background:#45305d;color:#ffe9dd}
+#together button:disabled{opacity:.55}
+#sync[data-linked=true]{font-size:13px!important}

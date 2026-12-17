@@ -13,6 +13,12 @@ Rádio lo-fi para estudar com a janela aberta para o Rio. No parapeito, um gato 
 3. Adicione uma tarefa e inicie o Pomodoro. O padrão é de 25 minutos de foco, 5 de pausa e uma pausa longa de 15 minutos a cada quatro ciclos.
 4. Use **Sincronizar** para convidar alguém. O link contém o instante em que o ciclo termina. Cada pessoa controla suas pausas, a música e suas próprias tarefas.
 
+## Sala de estudo
+
+Clique em **Sincronizar**, crie uma sala e envie o convite. O link comum abre o modo individual. O link da sala permite que até cinco pessoas, incluindo quem criou a sessão, compartilhem o fim do ciclo. Cada aba que aceita o convite ocupa uma vaga. O gato principal representa você, e os outros leitores aparecem na bancada. Clique em **Sala** para acenar, copiar o convite ou sair.
+
+A presença exige internet. O serviço recebe identificadores aleatórios da sala e da aba, horários de atividade e acenos. Nenhuma tarefa, anotação ou cidade é enviada ao grupo. Após 60 segundos sem contato, a vaga expira. Os registros vencidos são removidos na próxima atualização do serviço. Compartilhe o link apenas com quem deseja convidar.
+
 O relógio abre os cenários e a busca de cidades. O calendário distingue comemorações, feriados e pontos facultativos. Os temas acompanham a época do ano. Outubro traz o Halloween, dezembro começa com o Natal e o Ano Novo chega em 26 de dezembro.
 
 ## Quando a internet cai
@@ -45,6 +51,10 @@ Abra [localhost na porta 3000](http://localhost:3000/). O service worker requer 
 | `dist/clima.js` e `dist/calendario.js` | Horário, clima e eventos |
 | `dist/privacy.js` | Escolha de armazenamento |
 | `dist/sw.js` e `dist/offline.js` | Cache e recuperação de áudio |
+
+## Presença entre dispositivos
+
+A interface de salas fica em `dist/room.js` e os personagens em `dist/companions.js`. O serviço em `backend/index.js` é um Worker separado com SQLite via D1. Para hospedar uma instância própria, vincule o banco como `DB`, aplique o SQL de `backend/drizzle`, ajuste a lista de origens e configure `presenceURL` no cliente. A publicação estática serve apenas `dist`.
 
 ## Referências e créditos
 

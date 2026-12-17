@@ -1,5 +1,5 @@
-const version='neko-static-12'
-const paths=['./','index.html','style.css','icons.js','app.js','extras.js','clima.js','privacy.js','rio.js','calendario.js','bossa.js','br.json','offline.js','p-bold.woff2','pixel.woff2','silk.woff2','font.woff2','room.png','day.png','fire.png','creditos.txt']
+const version='neko-static-13'
+const paths=['./','index.html','style.css','icons.js','app.js','room.js','companions.js','extras.js','clima.js','privacy.js','rio.js','calendario.js','bossa.js','br.json','offline.js','p-bold.woff2','pixel.woff2','silk.woff2','font.woff2','room.png','day.png','fire.png','creditos.txt']
 const allowed=new Set(paths.map(path=>new URL(path,self.registration.scope).pathname))
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
