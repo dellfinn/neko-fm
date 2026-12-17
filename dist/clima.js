@@ -12,6 +12,7 @@ function restoreMix(){
 }
 function mixState(on){
  mixing=on
+ if(typeof syncMedia==='function')syncMedia()
  if(index===4){
   playing(on)
   $('#source').textContent=on?sliders().filter(n=>+n.value).map(n=>n.dataset.name).join(' + '):'Escolha no mixer'
@@ -177,7 +178,7 @@ function syncScene(now=new Date()){
  $('#forget').hidden=!city
  all('#scenes button').forEach(b=>b.classList.toggle('chosen',b.textContent===scene))
  const slot=wet||night?2:bright?1:0
- if($('#smart').checked&&!active&&store.slot!==String(slot)){tune(slot,false);store.slot=slot}
+ if($('#smart').checked&&!active&&(typeof pausedSession==='undefined'||!pausedSession)&&store.slot!==String(slot)){tune(slot,false);store.slot=slot}
  draw()
  updateView()
 }

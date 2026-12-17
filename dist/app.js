@@ -24,11 +24,12 @@ let bossa=null
 let index=0, audio=new Audio(), active=false
 function playing(state){
  active=state
+ if(typeof syncMedia==='function')syncMedia()
  document.body.classList.toggle('playing',state)
  $('#play').innerHTML=icon(state?'pause':'play')
  $('#play').title=state?'Pausar':index===4?'Ouvir sons':index===3?'Tocar bossa lo-fi':'Tocar rádio';draw()
 }
-function tune(i,on=true){
+function tune(i,on=true,offset=0){
  if(document.getElementById('connection')){
   networkNotice.hidden=true;lostStation=null
  }
@@ -57,7 +58,7 @@ function tune(i,on=true){
  if(+trainVolume.value&&!lightMode&&motion.checked)sound()
  a.volume=$('#volume').value/100
  if(index===3){
-  bossa=startBossa(sound());bossa.setVolume(a.volume)
+  bossa=startBossa(sound(),offset);bossa.setVolume(a.volume)
   return
  }
  $('#source').textContent='Conectando…'
@@ -85,6 +86,7 @@ stations.forEach(([title,name],i)=>{
  $('#radios').append(b)
 })
 $('#play').onclick=()=>{
+ if(typeof pausedSession!=='undefined'&&pausedSession?.station===index){resumeSession();return}
  if(index===4){
   if(mixing||sliders().some(n=>+n.value))$('#mix').click()
   else $('[data-panel="sounds"]').click()
@@ -115,7 +117,8 @@ $('#volume').value=store.volume??65;$('#volume').dispatchEvent(new Event('input'
 let ctx
 function sound(){
  ctx??=new AudioContext()
- if(ctx.state==='suspended')ctx.resume();return ctx
+ if(['suspended','interrupted'].includes(ctx.state))ctx.resume().catch(()=>{})
+ return ctx
 }
 trainVolume.value=store.trainVolume??20
 trainVolume.oninput=()=>store.trainVolume=trainVolume.value
@@ -158,7 +161,7 @@ all('#tabs button').forEach((b,i)=>b.onclick=()=>select(i))
 $('#reset').onclick=()=>select(mode)
 $('#skip').onclick=advance
 $('#start').onclick=()=>{sound();end=end?0:Date.now()+left*1000;render()}
-setInterval(()=>{
+function tickTimer(){
  if(!end)return
  left=Math.max(0,Math.ceil((end-Date.now())/1000));showTime()
  if(!left){
@@ -168,7 +171,8 @@ setInterval(()=>{
  o.frequency.value=660;g.gain.value=.18;g.gain.exponentialRampToValueAtTime(.001,c.currentTime+2)
  o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+2)
  }
-},250)
+}
+setInterval(tickTimer,250)
 const inputs=[...all('#config input')]
 inputs.forEach((n,i)=>Object.assign(n,{min:1,max:180,required:true,value:times[i]}))
 $('#config').onsubmit=e=>{

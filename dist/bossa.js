@@ -1,14 +1,16 @@
 // Varanda de domingo · 80 bpm, piano elétrico, baixo e vassourinhas.
 // Render one seamless phrase per context. The audio engine owns the clock,
 // so background tabs need no JS timers to keep the rhythm.
-function startBossa(ctx){
+function startBossa(ctx,offset=0){
  const out=ctx.createGain(),player=ctx.createBufferSource()
  out.gain.value=0
  player.buffer=startBossa.loops.get(ctx)||compose()
  player.loop=true
- player.connect(out);out.connect(ctx.destination);player.start()
+ player.connect(out);out.connect(ctx.destination);player.start(0,offset)
+ const started=ctx.currentTime
  let stopped=false
  return {
+  position(){return (offset+ctx.currentTime-started)%player.buffer.duration},
   setVolume(v){if(!stopped)out.gain.setTargetAtTime(Math.max(0,Math.min(1,Number(v)||0)),ctx.currentTime,.035)},
   stop(){
    if(stopped)return

@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neko FM • Rádio para estudar</title>
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <body class="pixel"><div id="postcard" hidden><i></i><i></i><i></i></div><canvas></canvas><canvas id="rio"></canvas>
 <header><strong><svg viewBox="0 0 26 24" width="52" shape-rendering="crispEdges" aria-hidden="true"><path fill="#19142f" d="M3 5H23V19H3Z"/><path fill="#fff5ef" d="M5 7h3v2h2v2h6V9h2V7h3v13h-2v2H7v-2H5Z"/><path fill="#251a39" d="M8 14h2v3H8zm8 0h2v3h-2zm-4 4h2v1h-2z"/><path fill="#fda09f" d="M7 17h2v1H7zm10 0h2v1h-2z"/><path fill="#e2baff" d="M8 1h10v2h3v2h2v6h2v7h-4V5h-3V3H8v2H5v13H1v-7h2V5h2V3h3z"/></svg>neko<span>fm</span></strong>
 <button id="local" title="Clima e cenário" class="glass" data-panel="weather"><span id="sky"></span><span id="hour"></span><span id="place"></span><span id="degrees"></span><span id="festival"></span></button><div id="viewbar" class="glass">
@@ -52,9 +52,9 @@
 <p id="privacyState" class="info" hidden></p>
 <div class="decide"><button id="decline">Recusar</button><button id="consent">Aceitar</button></div>
 </dialog>
-<script src="privacy.js?v=15"></script><script src="icons.js?v=15"></script><script src="bossa.js?v=15"></script><script src="ambientes.js?v=15"></script><script src="app.js?v=15"></script><script src="rio.js?v=15"></script><script src="calendario.js?v=15"></script><script src="lugares.js?v=15"></script><script src="clima.js?v=15"></script><script src="companions.js?v=15"></script><script src="room.js?v=15"></script><script src="extras.js?v=15"></script><script src="offline.js?v=15"></script><script>
+<script src="privacy.js?v=16"></script><script src="icons.js?v=16"></script><script src="bossa.js?v=16"></script><script src="ambientes.js?v=16"></script><script src="app.js?v=16"></script><script src="rio.js?v=16"></script><script src="calendario.js?v=16"></script><script src="lugares.js?v=16"></script><script src="clima.js?v=16"></script><script src="companions.js?v=16"></script><script src="room.js?v=16"></script><script src="extras.js?v=16"></script><script src="media.js?v=16"></script><script src="offline.js?v=16"></script><script>
 // An older offline worker may combine this page with previously cached scripts.
-if(typeof redraw==='undefined' && navigator.onLine && navigator.serviceWorker?.controller && !location.search.includes('updated=1')){
+if(typeof tickTimer==='undefined' && navigator.onLine && navigator.serviceWorker?.controller && !location.search.includes('updated=1')){
  location.replace('/atualizar.html'+location.hash)
 }
 </script></html>

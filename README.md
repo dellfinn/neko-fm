@@ -27,6 +27,12 @@ Para permanecer em um lugar, escolha o nome no seletor. O relógio usa o fuso da
 
 O mixer controla o som da passagem do trem nas vistas urbanas em 2D. É preciso iniciar uma rádio ou um ambiente para ouvi-lo. Chuva, fogo e mar usam gravações em ciclos de 36 segundos. As fontes estão em [créditos](dist/creditos.txt). As imagens e as gravações entram no cache ao primeiro uso. Sem conexão, uma mídia ainda não carregada dá lugar ao desenho local ou ao som sintetizado. O trem precisa de sua gravação.
 
+## Reprodução em segundo plano
+
+Inicie a reprodução e mantenha a aba aberta. É possível alternar de aba ou minimizar a janela. Nos dispositivos compatíveis, os controles de mídia do sistema pausam e retomam a música e os ambientes juntos. Avançar e voltar alterna entre as três rádios e a Bossa. A rádio volta ao vivo e a Bossa retoma do ponto da pausa.
+
+As animações param quando a página fica oculta. O Pomodoro usa o horário de término e atualiza a contagem ao voltar. O sistema pode suspender o áudio ou atrasar o aviso do timer com a tela bloqueada, principalmente em celulares com economia de bateria.
+
 ## Sala de estudo
 
 Clique em **Sincronizar**, crie uma sala e envie o convite. O link comum abre o modo individual. O link da sala permite que até cinco pessoas, incluindo quem criou a sessão, compartilhem o fim do ciclo. Cada aba que aceita o convite ocupa uma vaga. O gato principal representa você, e os outros leitores aparecem na bancada. Clique em **Sala** para acenar, copiar o convite ou sair.
