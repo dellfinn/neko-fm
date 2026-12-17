@@ -1,0 +1,51 @@
+![Neko FM, um gato de fones diante da baía do Rio de Janeiro ao entardecer](docs/neko-fm.png)
+
+# Neko FM
+
+Rádio lo-fi para estudar com a janela aberta para o Rio. No parapeito, um gato acompanha o dia, passeia entre a caneca e os livros e cochila quando escurece.
+
+[Abrir o Neko FM](https://neko-fm-estudos.maroonsouffle64.chatgpt.site/)
+
+## Uma sessão de estudo
+
+1. Escolha a estação no player. Para ouvir música brasileira, selecione **Bossa Lo-fi**. A faixa original *Varanda de domingo* é sintetizada no navegador em um ciclo de 72 segundos.
+2. Combine chuva, lareira e mar pelos atalhos. Abra o **Mixer** para ajustar cada volume ou ouvir apenas os sons ambientes.
+3. Adicione uma tarefa e inicie o Pomodoro. O padrão é de 25 minutos de foco, 5 de pausa e uma pausa longa de 15 minutos a cada quatro ciclos.
+4. Use **Sincronizar** para convidar alguém. O link contém o instante em que o ciclo termina. Cada pessoa controla suas pausas, a música e suas próprias tarefas.
+
+O relógio abre os cenários e a busca de cidades. O calendário distingue comemorações, feriados e pontos facultativos. Os temas acompanham a época do ano. Outubro traz o Halloween, dezembro começa com o Natal e o Ano Novo chega em 26 de dezembro.
+
+## Quando a internet cai
+
+Depois da primeira visita, confira em **Configurações** se os arquivos estão prontos para uso offline. O navegador pode abrir a página novamente enquanto mantiver o cache. O Pomodoro, as tarefas, os cenários, os sons e a faixa brasileira funcionam sem rede.
+
+Se uma transmissão falhar, o player passa para a Bossa Lo-fi. Use **Tentar rádio** para voltar à estação. O clima e as transmissões ao vivo dependem de conexão.
+
+## Privacidade
+
+Um cookie registra a escolha de armazenamento por 180 dias. Com autorização, o navegador guarda as preferências, a cidade, as tarefas, as anotações e o progresso em armazenamento local. A recusa mantém as mudanças em memória apenas até fechar ou recarregar a página. A escolha pode ser revista em **Configurações**.
+
+O cache offline contém arquivos públicos. Dados de estudo ficam no navegador e não são sincronizados entre domínios. A localização é opcional. Para consultar o clima, o site envia coordenadas aproximadas ao Open-Meteo. A conexão às rádios ocorre ao iniciar a reprodução.
+
+## Desenvolvimento local
+
+A aplicação usa HTML, CSS, Canvas 2D e Web Audio. Não há etapa de compilação. Na raiz do repositório, execute
+
+```sh
+python3 -m http.server 3000 --directory dist
+```
+
+Abra [localhost na porta 3000](http://localhost:3000/). O service worker requer HTTPS ou localhost. Ao alterar os arquivos publicados, atualize a versão do cache em `dist/sw.js` e confira a lista dos recursos.
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `dist/app.js` | Rádio, mixer, timer e tarefas |
+| `dist/rio.js` e `dist/extras.js` | Cenários em pixel art, rotina do gato e convites |
+| `dist/bossa.js` | Composição e síntese instrumental |
+| `dist/clima.js` e `dist/calendario.js` | Horário, clima e eventos |
+| `dist/privacy.js` | Escolha de armazenamento |
+| `dist/sw.js` e `dist/offline.js` | Cache e recuperação de áudio |
+
+## Referências e créditos
+
+O [calendário federal de 2026](https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026) orienta a classificação de feriados e pontos facultativos. A cobertura de datas municipais é parcial. Consulte os [créditos dos dados, fontes e ícones](dist/creditos.txt) e as licenças incluídas em `dist`.

@@ -1,0 +1,15 @@
+Municípios brasileiros · kelvins/municipios-brasileiros (MIT, LICENSE-cities)
+Calendário adaptado de date-holidays (commenthol), datas brasileiras 2025–2040, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://github.com/commenthol/date-holidays/blob/master/data/countries/BR.yaml
+  # @attrib https://en.wikipedia.org/wiki/Public_holidays_in_Brazil
+  # @attrib https://pt.wikipedia.org/wiki/Feriados_no_Brasil
+
+Calendário federal de 2026 • Ministério da Gestão e da Inovação em Serviços Públicos
+Portaria MGI nº 11.460/2025
+https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026
+Carnaval no estado do Rio de Janeiro • Lei estadual nº 5.243/2008
+Data Magna de Pernambuco • Lei estadual nº 16.059/2017
+
+Ícones: Pixelarticons (MIT, LICENSE-pixelarticons).
+Fontes: Pixelify Sans e Silkscreen (OFL, LICENSE-pixelify-sans, LICENSE-silkscreen).
+Clima: Open-Meteo https://open-meteo.com/ (CC BY 4.0)
