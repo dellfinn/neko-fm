@@ -4,7 +4,7 @@
 
 Rádio lo-fi para estudar com a janela aberta para o Rio. No parapeito, um gato acompanha o dia, passeia entre a caneca e os livros e cochila quando escurece.
 
-[Abrir o Neko FM](https://neko-fm-estudos.maroonsouffle64.chatgpt.site/)
+[Abrir o Neko FM](https://neko-fm.vercel.app/)
 
 ## Uma sessão de estudo
 
