@@ -13,6 +13,20 @@ Rádio lo-fi para estudar com a janela aberta para o Rio. No parapeito, um gato 
 3. Adicione uma tarefa e inicie o Pomodoro. O padrão é de 25 minutos de foco, 5 de pausa e uma pausa longa de 15 minutos a cada quatro ciclos.
 4. Use **Sincronizar** para convidar alguém. O link contém o instante em que o ciclo termina. Cada pessoa controla suas pausas, a música e suas próprias tarefas.
 
+## A vista da janela
+
+No topo da página, alterne entre **2D animado** e **Leve**. O primeiro desenha o cenário em pixel art, com o passeio do gato, o trem e as festas do calendário. O segundo usa uma ilustração com movimentos discretos. A escolha do cenário é independente do clima.
+
+| Horário local no modo automático | Lugar |
+| --- | --- |
+| 05h às 13h59 | Rio de Janeiro |
+| 14h às 20h59 | Avenida Paulista |
+| 21h às 04h59 | Lareira |
+
+Para permanecer em um lugar, escolha o nome no seletor. O relógio usa o fuso da cidade escolhida ou o do navegador.
+
+O mixer controla o som da passagem do trem nas vistas urbanas em 2D. É preciso iniciar uma rádio ou um ambiente para ouvi-lo. Chuva, fogo e mar usam gravações em ciclos de 36 segundos. As fontes estão em [créditos](dist/creditos.txt). As imagens e as gravações entram no cache ao primeiro uso. Sem conexão, uma mídia ainda não carregada dá lugar ao desenho local ou ao som sintetizado. O trem precisa de sua gravação.
+
 ## Sala de estudo
 
 Clique em **Sincronizar**, crie uma sala e envie o convite. O link comum abre o modo individual. O link da sala permite que até cinco pessoas, incluindo quem criou a sessão, compartilhem o fim do ciclo. Cada aba que aceita o convite ocupa uma vaga. O gato principal representa você, e os outros leitores aparecem na bancada. Clique em **Sala** para acenar, copiar o convite ou sair.

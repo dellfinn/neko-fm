@@ -4,7 +4,7 @@
 <p>Atualizando a Neko FM…</p><a href="/">Abrir a rádio</a>
 <script>
 (async()=>{
- const abrir=()=>location.replace('/'+location.hash)
+ const abrir=()=>location.replace('/?updated=1'+location.hash)
  setTimeout(abrir,12000)
  try{
   const reg=await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'})

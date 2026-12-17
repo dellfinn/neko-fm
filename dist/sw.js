@@ -1,5 +1,5 @@
-const version='neko-static-14'
-const paths=['./','index.html','style.css','icons.js','app.js','room.js','companions.js','extras.js','clima.js','privacy.js','rio.js','calendario.js','bossa.js','br.json','offline.js','p-bold.woff2','pixel.woff2','silk.woff2','font.woff2','creditos.txt']
+const version='neko-static-15'
+const paths=['./','index.html','style.css','icons.js','ambientes.js','lugares.js','app.js','room.js','companions.js','extras.js','clima.js','privacy.js','rio.js','calendario.js','bossa.js','br.json','offline.js','p-bold.woff2','pixel.woff2','silk.woff2','font.woff2','creditos.txt']
 const allowed=new Set(paths.map(path=>new URL(path,self.registration.scope).pathname))
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
@@ -12,7 +12,19 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 })()))
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url)
- if(e.request.method!=='GET'||u.origin!==self.location.origin||!allowed.has(u.pathname))return
+ if(e.request.method!=='GET'||u.origin!==self.location.origin)return
+ if(/\.(webp|mp3)$/.test(u.pathname)){
+  e.respondWith((async()=>{
+   const cache=await caches.open(version)
+   const saved=await cache.match(e.request)
+   if(saved)return saved
+   const res=await fetch(e.request)
+   if(res.status===200)await cache.put(e.request,res.clone()).catch(()=>{})
+   return res
+  })())
+  return
+ }
+ if(!allowed.has(u.pathname))return
  e.respondWith((async()=>{
   const cache=await caches.open(version)
   if(e.request.mode==='navigate'){

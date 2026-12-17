@@ -1,5 +1,5 @@
 let nighttime=false,cloudy=false
-let city=JSON.parse(store.city||'null'),weather=null,fire=false,wet=false,bright=false,theme='',serial=0,br,scene=store.scene||'Automático'
+let city=JSON.parse(store.city||'null'),weather=null,fire=false,wet=false,bright=false,theme='',serial=0,br,scene=store.scene==='Lareira'?'Automático':store.scene||'Automático'
 const data=fetch('br.json').then(r=>r.json()).then(d=>{br=d;syncScene();return d}).catch(()=>null)
 let fetching=false
 const msg=s=>$('#status').textContent=s
@@ -71,13 +71,15 @@ $('#onlySounds').onclick=()=>{
 }
 function preset(name){
  scene=store.scene=name
+ if(name==='Lareira')pick.value=store.locationPick='cabin'
+ else if(pick.value==='cabin')pick.value=store.locationPick='auto'
  if(name==='Chuva'||name==='Lareira'){
  const n=sliders()[name==='Chuva'?0:1]
  changeLevel(n,+n.value||store['last'+n.dataset.name]||48)
  }
  syncScene()
 }
-for(const [i,s] of ['Automático','Sol','Entardecer','Noite','Chuva','Lareira'].entries()){
+for(const [i,s] of ['Automático','Sol','Entardecer','Noite','Chuva'].entries()){
  const b=document.createElement('button')
  b.innerHTML=icon(['clock','sun','sunset','moon','cloud-rain','flame'][i])+s
  b.onclick=()=>{preset(s);box.close()}
@@ -159,7 +161,7 @@ function syncScene(now=new Date()){
  const mins=s=>+s.slice(0,2)*60 + +s.slice(3,5)
  const dusk=Math.abs(mins(time)-mins(set))<40,dawn=Math.abs(mins(time)-mins(rise))<38
  const auto=scene==='Automático',code=weather?.current.weather_code||0
- fire=scene==='Lareira';wet=scene==='Chuva'||auto&&code>=51
+ fire=resolveLocation(+parts.hour)==='cabin';wet=scene==='Chuva'||auto&&code>=51
  bright=scene==='Sol'||(auto||wet)&&!dusk&&time>=rise&&time<set
  const night=scene==='Noite'||(auto||wet)&&!bright&&!dusk
  nighttime=night;cloudy=auto&&code>=3&&code<51
@@ -177,7 +179,7 @@ function syncScene(now=new Date()){
  const slot=wet||night?2:bright?1:0
  if($('#smart').checked&&!active&&store.slot!==String(slot)){tune(slot,false);store.slot=slot}
  draw()
- if(!motion.checked)requestAnimationFrame(animate)
+ updateView()
 }
 syncScene();forecast()
 setInterval(()=>syncScene(),15000)

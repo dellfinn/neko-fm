@@ -1,8 +1,11 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neko FM • Rádio para estudar</title>
-<link rel="stylesheet" href="style.css?v=14">
-<body class="pixel"><canvas></canvas><canvas id="rio"></canvas>
+<link rel="stylesheet" href="style.css?v=15">
+<body class="pixel"><div id="postcard" hidden><i></i><i></i><i></i></div><canvas></canvas><canvas id="rio"></canvas>
 <header><strong><svg viewBox="0 0 26 24" width="52" shape-rendering="crispEdges" aria-hidden="true"><path fill="#19142f" d="M3 5H23V19H3Z"/><path fill="#fff5ef" d="M5 7h3v2h2v2h6V9h2V7h3v13h-2v2H7v-2H5Z"/><path fill="#251a39" d="M8 14h2v3H8zm8 0h2v3h-2zm-4 4h2v1h-2z"/><path fill="#fda09f" d="M7 17h2v1H7zm10 0h2v1h-2z"/><path fill="#e2baff" d="M8 1h10v2h3v2h2v6h2v7h-4V5h-3V3H8v2H5v13H1v-7h2V5h2V3h3z"/></svg>neko<span>fm</span></strong>
-<button id="local" title="Clima e cenário" class="glass" data-panel="weather"><span id="sky"></span><span id="hour"></span><span id="place"></span><span id="degrees"></span><span id="festival"></span></button><nav class="glass"><button data-panel="weather" id="showCalendar" title="Calendário"><i data-lucide="calendar"></i></button><button data-panel="stats" title="Progresso de hoje"><i data-lucide="chart-no-axes-column"></i></button><button id="hide" title="Modo imersivo"><i data-lucide="eye"></i></button><button id="full" title="Tela cheia"><i data-lucide="maximize"></i></button><button data-panel="settings" title="Configurações"><i data-lucide="settings"></i></button></nav></header>
+<button id="local" title="Clima e cenário" class="glass" data-panel="weather"><span id="sky"></span><span id="hour"></span><span id="place"></span><span id="degrees"></span><span id="festival"></span></button><div id="viewbar" class="glass">
+<div role="group" aria-label="Estilo do cenário"><button id="animated" aria-pressed="true">2D animado</button><button id="lite" aria-pressed="false">Leve</button></div>
+<select id="locationPick" aria-label="Lugar do gato"><option value="auto">Automático</option><option value="rio">Rio de Janeiro</option><option value="sp">Av. Paulista</option><option value="cabin">Lareira</option></select>
+</div><nav class="glass"><button data-panel="weather" id="showCalendar" title="Calendário"><i data-lucide="calendar"></i></button><button data-panel="stats" title="Progresso de hoje"><i data-lucide="chart-no-axes-column"></i></button><button id="hide" title="Modo imersivo"><i data-lucide="eye"></i></button><button id="full" title="Tela cheia"><i data-lucide="maximize"></i></button><button data-panel="settings" title="Configurações"><i data-lucide="settings"></i></button></nav></header>
 <main>
 <section class="glass">
 <div id="heading"><i data-lucide="timer"></i>POMODORO</div><button id="compact" title="Recolher timer"><i data-lucide="minus"></i></button>
@@ -26,14 +29,14 @@
 <dialog class="glass"><button id="closeBox" title="Fechar"><i data-lucide="x"></i></button>
 <article id="tasks"><h2>Minhas tarefas</h2><form id="add"><input required maxlength="120" placeholder="Nova tarefa" aria-label="Nova tarefa"><button title="Adicionar"><i data-lucide="plus"></i></button></form><div id="list"></div></article>
 <article id="radios"><h2>Estações</h2></article>
-<article id="sounds"><h2>Sons ambientes</h2><button id="onlySounds">Só sons · desligar música</button><button id="mix">Ouvir mistura</button></article>
+<article id="sounds"><h2>Sons ambientes</h2><button id="onlySounds">Só sons · desligar música</button><label title="Acompanha a passagem no modo 2D com áudio ativo">Trem · 2D<input id="trainVolume" type="range" value="20"></label><button id="mix">Ouvir mistura</button></article>
 <article id="weather"><h2>Meu ambiente</h2>
 <div id="today"></div><details id="agenda"><summary id="month">Datas do mês</summary><div id="dates"></div><p class="info">Feriados e comemorações. A cobertura local varia conforme o município.</p></details>
 <h3>Clima local</h3><p id="climateHint" class="info">Escolha sua cidade ou permita a localização para ver a temperatura e ajustar a cena.</p>
 <button id="gps"><i data-lucide="locate-fixed"></i>Usar minha localização</button>
 <input id="search" placeholder="Buscar cidade brasileira" aria-label="Buscar cidade brasileira" autocomplete="off">
 <div id="results"></div><p id="status" role="status"></p>
-<div class="climateActions"><button id="refreshWeather" hidden>Atualizar clima</button><button id="forget" hidden>Esquecer cidade</button></div><h3>Cenário</h3><div id="scenes"></div>
+<div class="climateActions"><button id="refreshWeather" hidden>Atualizar clima</button><button id="forget" hidden>Esquecer cidade</button></div><h3>Luz e clima</h3><div id="scenes"></div>
 <label>Animar o gato e o cenário<input id="move" type="checkbox" checked></label>
 <label>Sugestão de rádio por horário<input id="smart" type="checkbox" checked></label>
 <select aria-label="Tema sazonal" id="party"><option value="">Eventos automáticos</option><option>Natal</option><option>Ano Novo</option><option>Carnaval</option><option>Festa Junina</option><option>Halloween</option><option>Páscoa</option><option>Dia das Mães</option><option>Dia dos Pais</option><option>Independência</option><option>Consciência Negra</option><option>Finados</option><option>Verão</option><option>Outono</option><option>Inverno</option><option>Primavera</option><option>Sem eventos</option></select>
@@ -49,4 +52,9 @@
 <p id="privacyState" class="info" hidden></p>
 <div class="decide"><button id="decline">Recusar</button><button id="consent">Aceitar</button></div>
 </dialog>
-<script src="privacy.js?v=14"></script><script src="icons.js?v=14"></script><script src="bossa.js?v=14"></script><script src="app.js?v=14"></script><script src="rio.js?v=14"></script><script src="calendario.js?v=14"></script><script src="clima.js?v=14"></script><script src="companions.js?v=14"></script><script src="room.js?v=14"></script><script src="extras.js?v=14"></script><script src="offline.js?v=14"></script></html>
+<script src="privacy.js?v=15"></script><script src="icons.js?v=15"></script><script src="bossa.js?v=15"></script><script src="ambientes.js?v=15"></script><script src="app.js?v=15"></script><script src="rio.js?v=15"></script><script src="calendario.js?v=15"></script><script src="lugares.js?v=15"></script><script src="clima.js?v=15"></script><script src="companions.js?v=15"></script><script src="room.js?v=15"></script><script src="extras.js?v=15"></script><script src="offline.js?v=15"></script><script>
+// An older offline worker may combine this page with previously cached scripts.
+if(typeof redraw==='undefined' && navigator.onLine && navigator.serviceWorker?.controller && !location.search.includes('updated=1')){
+ location.replace('/atualizar.html'+location.hash)
+}
+</script></html>

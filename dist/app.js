@@ -53,7 +53,9 @@ function tune(i,on=true){
   return
  }
  if(!on)return
- if(typeof restoreMix==='function')restoreMix();a.volume=$('#volume').value/100
+ if(typeof restoreMix==='function')restoreMix()
+ if(+trainVolume.value&&!lightMode&&motion.checked)sound()
+ a.volume=$('#volume').value/100
  if(index===3){
   bossa=startBossa(sound());bossa.setVolume(a.volume)
   return
@@ -113,33 +115,20 @@ $('#volume').value=store.volume??65;$('#volume').dispatchEvent(new Event('input'
 let ctx
 function sound(){
  ctx??=new AudioContext()
- ctx.resume();return ctx
+ if(ctx.state==='suspended')ctx.resume();return ctx
 }
-;[['Chuva',1450],['Lareira',630],['Ondas do mar',980],['Vento',410],['Ruído branco',12000]].forEach(([name,freq])=>{
+trainVolume.value=store.trainVolume??20
+trainVolume.oninput=()=>store.trainVolume=trainVolume.value
+;[['Chuva',1450,'chuva'],['Lareira',630,'fogo'],['Ondas do mar',980,'mar'],['Vento',410],['Ruído branco',12000]].forEach(([name,freq,file])=>{
  const label=document.createElement('label')
  label.innerHTML=name+'<input type="range" value="0">'
  $('#sounds').append(label)
- label.lastChild.value=store['vol'+name]||0;label.lastChild.dataset.name=name;let gain
- label.lastChild.oninput=e=>{
- store['vol'+name]=e.target.value
- if(!gain&&!+e.target.value)return
- const c=sound()
- if(!gain){
- const buffer=c.createBuffer(1,c.sampleRate*14,c.sampleRate),data=buffer.getChannelData(0)
- for(let j=0;j<data.length;j++)data[j]=Math.random()*2-1
- if(name==='Lareira'){
- for(let j=0;j<data.length;j++)data[j]*=.32
- for(let n=0;n<95;n++){
- const at=Math.floor(Math.random()*(data.length-3000)),amp=Math.random()**3*5
- for(let k=0;k<3000;k++)data[at+k]+=(Math.random()-.5)*amp*Math.exp(-k/450)
- }
- }
- if(name==='Ondas do mar'||name==='Vento')for(let j=0;j<data.length;j++)data[j]*=.08+.9*(.5+.5*Math.sin(j*4*Math.PI/data.length))**2
- const src=c.createBufferSource(),filter=c.createBiquadFilter()
- gain=c.createGain();gain.gain.value=0;filter.frequency.value=freq
- src.buffer=buffer;src.loop=true;src.connect(filter).connect(gain).connect(c.destination);src.start()
- }
- gain.gain.setTargetAtTime(e.target.value/100*Math.sqrt(100/freq),c.currentTime,.06)
+ const input=label.lastChild, setLevel=ambience(file,freq)
+ input.value=store['vol'+name]||0
+ input.dataset.name=name
+ input.oninput=()=>{
+  store['vol'+name]=input.value
+  setLevel(input.value/100*(file ? .85 : Math.sqrt(100/freq)))
  }
 })
 const day=()=>new Date().toLocaleDateString('pt-BR')
@@ -215,11 +204,30 @@ $('textarea').value=store.notes||''
 $('textarea').oninput=e=>store.notes=e.target.value
 const canvas=$('canvas'),p=canvas.getContext('2d'),motion=$('#move')
 motion.checked=!matchMedia('(prefers-reduced-motion: reduce)').matches
-const dust=Array.from({length:220},()=>[Math.random(),Math.random(),Math.random()])
+const dust=Array.from({length:120},()=>[Math.random(),Math.random(),Math.random()])
+let renderId,renderTimer
+function redraw(){
+ if(document.readyState==="loading")return
+ clearTimeout(renderTimer)
+ cancelAnimationFrame(renderId)
+ if(!document.hidden)renderId=requestAnimationFrame(animate)
+}
 function animate(ms){
+ if(document.hidden)return
  const w=innerWidth,h=innerHeight,t=ms/1000
- if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const ratio=Math.min(1,1440/w,900/h)
+ const W=Math.round(w*ratio),H=Math.round(h*ratio)
+ if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+ p.setTransform(W/w,0,0,H/h,0,0)
  p.clearRect(0,0,w,h)
+ if(lightMode){
+  trainAt()
+  petButton.hidden=true
+  if(!hasPhoto)paintRio(0,w,h)
+  paintFriends(0,w,h)
+  return
+ }
+ if(fire||!motion.checked)trainAt()
  paintRio(motion.checked?t:0,w,h)
  followCat(w,h)
  decorate(motion.checked?t:0,w,h)
@@ -234,10 +242,12 @@ function animate(ms){
  p.beginPath();p.arc(x*w+12*Math.sin(t*.45+y*30),(y*h+h-t*depth%h)%h,z*1.65,0,Math.PI*2);p.fill()
  p.globalAlpha=1;p.shadowBlur=0
  }
- requestAnimationFrame(animate)
+ renderTimer=setTimeout(redraw,Math.max(0,55-(performance.now()-ms)))
 }
-motion.onchange=()=>{if(motion.checked)requestAnimationFrame(animate)}
-document.addEventListener("DOMContentLoaded",()=>requestAnimationFrame(animate))
+motion.onchange=()=>{document.body.classList.toggle('still',!motion.checked);redraw()}
+addEventListener('resize',redraw)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)trainAt();redraw()})
+document.addEventListener("DOMContentLoaded",redraw)
 $('#compact').onclick=()=>{
  const mini=$('main').classList.toggle('mini');store.mini=+mini
  $('#compact').title=mini?'Expandir timer':'Recolher timer'

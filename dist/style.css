@@ -288,3 +288,23 @@ header,main,footer{position:relative;z-index:1}
 #weather #status{margin:8px 0}
 @media(max-width:720px){#local{gap:5px;font-size:12px}#degrees{font-size:12px}#local:has(#degrees:not(:empty)) #sky{display:none}}
 @media(max-width:360px){#local:has(#degrees:not(:empty)) #hour{display:none}}
+#viewbar,#viewbar div{display:flex;align-items:center}
+#viewbar{padding:5px;gap:6px;margin:0 12px}
+#viewbar button,#locationPick{font:inherit;font-size:14px;padding:8px 10px;white-space:nowrap;cursor:pointer}
+#viewbar button[aria-pressed=true]{background:var(--tone,#ffcc99);color:#25162d;clip-path:var(--corner)}
+#locationPick{color:#ffe9d3;background:#30204c;border:0;max-width:148px}
+.zen #viewbar{visibility:hidden}
+#postcard{position:fixed;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);background-size:cover;z-index:-3;pointer-events:none}
+#postcard.coffee i{position:absolute;left:54%;bottom:24.7%;height:7%;width:1%;border-left:4px solid #ffe6bc88;border-radius:50%;filter:blur(3px);animation:vapor 4s ease-out infinite;opacity:0}
+#postcard.coffee i:nth-child(2){animation-delay:-1.33s;left:55%}
+#postcard.coffee i:last-child{animation-delay:-2.66s;left:53%}
+@keyframes vapor{0%{transform:scale(.5)}30%{opacity:.85}100%{transform:translate(-80%,-150%) scale(1.65) rotate(14deg)}}
+#postcard.hearth i:first-child{position:absolute;left:31%;top:42%;width:32%;height:50%;background:radial-gradient(#ff972c70,transparent 68%);animation:ember 2.4s ease-in-out infinite alternate}
+@keyframes ember{0%,70%{opacity:.22}40%,100%{opacity:.9}}
+.still #postcard i{display:none}
+@media(max-width:1160px){header{flex-wrap:wrap;row-gap:8px}#viewbar{order:4;margin:0 auto;flex-basis:100%;justify-content:center}body #viewbar.glass{padding:3px;max-width:350px}header:before{content:'';order:3;flex-basis:100%;margin-bottom:-8px}#viewbar button,#locationPick{font-size:13px;padding:6px 8px}}
+@media(max-width:600px){#postcard.coffee{left:58%}#locationPick{max-width:124px}}
+#postcard.bay i{margin-left:-9%;margin-bottom:1%}@media(max-width:600px){#postcard.bay{left:42%}}
+
+@media(min-width:1161px) and (max-width:1360px){#place{max-width:105px}#festival{display:none}}
+@media(min-width:1361px) and (max-width:1480px){#place{max-width:120px}}

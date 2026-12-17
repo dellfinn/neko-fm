@@ -19,7 +19,7 @@ function showSeats(members=[],now=0){
  syncBtn.dataset.linked=String(!!session)
  syncBtn.title=session?'Gerenciar sala de estudo':'Estudar junto'
  $('#seatCount').textContent=session?label:''
- if(!motion.checked)requestAnimationFrame(animate)
+ if(lightMode||!motion.checked)redraw()
  draw()
 }
 function dropRoom(send=true){

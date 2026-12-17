@@ -13,3 +13,10 @@ Data Magna de Pernambuco • Lei estadual nº 16.059/2017
 Ícones: Pixelarticons (MIT, LICENSE-pixelarticons).
 Fontes: Pixelify Sans e Silkscreen (OFL, LICENSE-pixelify-sans, LICENSE-silkscreen).
 Clima: Open-Meteo https://open-meteo.com/ (CC BY 4.0)
+
+Ambientes adaptados das gravações do Moodist (trechos com equalização de volume e transição em loop)
+https://github.com/remvze/moodist/tree/main/public/sounds
+nature/campfire.mp3 • nature/waves.mp3 • rain/light-rain.mp3 • transport/train.mp3
+Licenças de terceiros indicadas pelo projeto
+https://pixabay.com/service/license-summary/
+https://creativecommons.org/publicdomain/zero/1.0/

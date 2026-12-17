@@ -82,8 +82,8 @@ function paintCabin(t,w,h){
  const width=Math.round(w/h*270)
  if(t&&t-cabinFrame<.055&&rio.width===width)return
  cabinFrame=t
- const W=rio.width=width
- rio.height=270
+ const W=width
+ if(rio.width!==W||rio.height!==270){rio.width=W;rio.height=270}
  const {sin,cos,floor,round}=Math
  const x=round(W*(W>320?.59:.5))
  const dark='#140f28',wood='#65314a',honey='#ffc15e'

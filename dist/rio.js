@@ -5,7 +5,8 @@ function paintRio(t,w,h){
  if(fire){paintCabin(t,w,h);return}
  if(t&&t-lastPaint<.05&&rio.width===Math.round(270*w/h))return
  lastPaint=t
- const W=rio.width=Math.round(270*w/h),H=rio.height=270
+ const W=Math.round(270*w/h),H=270
+ if(rio.width!==W||rio.height!==H){rio.width=W;rio.height=H}
  const {sin,cos,floor,abs}=Math
  let seed=17
  const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -27,10 +28,10 @@ function paintRio(t,w,h){
  const l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,c);l.addColorStop(1,'transparent');rect(x-r,y-r,2*r,2*r,l)
  }
  const night=nighttime
- const sky=wet||cloudy?['#242646','#625886','#a1a2c6']:bright?['#4899ce','#91dbec','#ffe9be']:night?['#100e36','#352677','#ac5a9d']:['#332166','#b04fa4','#ff9776']
+ const sky=wet||cloudy?['#242646','#625886','#a1a2c6']:bright?['#82b9dc','#b1e1e7','#ffe3c7']:night?['#100e36','#352677','#ac5a9d']:['#332166','#b04fa4','#ff9776']
  const ink='#15122e',shade='#302149',peach='#ffca87',pink='#ee82ac'
  fade(0,141,...sky)
- const cx=W*.65,sx=W*.53
+ const cx=W*(placeNow==='sp'?.55:.65),sx=W*.53
  for(let i=0;i<115;i++){
  const x=rnd()*W,y=rnd()*100
  if(!bright&&!wet){
@@ -53,6 +54,7 @@ function paintRio(t,w,h){
  const y=101+13*j+9*sin(x*.043+j*5)+6*sin(x*.079+j)+rnd()*2
  rect(x,y,1,149-y,[bright?'#8db0cc':'#8d639e',bright?'#6485af':'#62467f','#443969'][j])
  }
+ if(placeNow!=='sp'){
  const peak=W*.82
  for(let x=-54;x<=54;x++){
  const y=139-63*Math.exp(-((x/25)**4))+(x>0?1:0)*5+sin(x*.32)*2
@@ -64,6 +66,7 @@ function paintRio(t,w,h){
  line(peak,y,peak-154,y+38,shade)
  const f=(.5+.47*sin(t*.10+j*3.14)),x=peak-f*154
  rect(x,y+38*f,1,5,ink);rect(x-4,y+38*f+4,9,6,'#ee7081');rect(x-3,y+38*f+5,7,3,ink)
+ }
  }
  for(let i=0;i<2;i++)for(let x=-5;x<W;x+=10){
  const top=136+i*8-floor(rnd()*27)
@@ -78,10 +81,13 @@ function paintRio(t,w,h){
  const x=rnd()*W,y=146+rnd()*49
  rect(x+sin(t*2+i)*3,y,rnd()*7+1,1,abs(x-sx)<rnd()*24?peach:i%3?'#f3b5d342':'#77b9e266')
  }
+ if(placeNow==='sp')paulista(t,W,rect,line,rnd)
  rect(0,183,W,6,ink)
+ const nose=t*29%(W+510)
+ if(t)trainAt(Math.max(0,Math.min(1,(nose-4)/95,(W+233-nose)/95)))
  for(let x=0;x<W;x+=49)rect(x,189,5,18,ink)
  for(let car=0;car<5;car++){
- const x=t*29%(W+510)-car*46-49
+ const x=nose-car*46-49
  rect(x,171,45,12,'#a45576');rect(x+1,170,43,9,'#f79d88')
  for(let j=0;j<7;j++){rect(x+2+j*6,172,5,6,shade);rect(x+3+j*6,173,3,4,peach)}
  if(!car)glow(x+45,178,10,'#ffcf98aa')
